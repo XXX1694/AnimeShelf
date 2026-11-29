@@ -1,0 +1,444 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DD1822FE237D7C2542E147D /* NetworkError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9012672BEEA77CCEE3B28E00 /* NetworkError.swift */; };
+		1654FDD5CC20F6C98A7FBBA1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3FE2FC609CD8709D7F56642C /* Assets.xcassets */; };
+		44C9AB74BFD0168360508399 /* AnimeFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265467CA81E83779BBC15476 /* AnimeFilter.swift */; };
+		7320A1A0492ABF63D995533E /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 64D35E4BDA5C29887F1764A1 /* LaunchScreen.storyboard */; };
+		80195C9BDFF4ECC4CE71B9C7 /* AnimeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 882F59EA42C4BFCC88E8E23E /* AnimeService.swift */; };
+		82AFA3D07581193B8BA5B4C3 /* Anime.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B0FD063312EDABA92D7DB2 /* Anime.swift */; };
+		95B52F7B713670D2E54BCA43 /* AnimeListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32720A141F821474CD43D1C3 /* AnimeListViewController.swift */; };
+		9E8C8F8AD0FDD250AEC32028 /* FilterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27355A125EF3B8DF2F559ADE /* FilterViewController.swift */; };
+		A3F3792A9BAE8DEFA9834E2A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCAF2498066619CB37C8B0D1 /* AppDelegate.swift */; };
+		A423781A5C2BAB807D5DEFD0 /* AnimeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A289C9F8486186C8A3214832 /* AnimeCell.swift */; };
+		C7D5FC65DF5CA659EFEA72EF /* ViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A099A46D5D9388FEA0902FA /* ViewState.swift */; };
+		C8AD1C80AFB82C0B5EC13613 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4682655399C154A7A783E5A6 /* SceneDelegate.swift */; };
+		CCAC04FA152234C56D069740 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 45E711A2CC2DA19997750CA8 /* Main.storyboard */; };
+		D02C36028C74B58E574431A5 /* AnimeDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B434708D6ACC21F599C2F7 /* AnimeDetailViewController.swift */; };
+		E77264E1BA9DF1B08621D9F6 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 8A8599A69A440BB37EF011FD /* Kingfisher */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		265467CA81E83779BBC15476 /* AnimeFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeFilter.swift; sourceTree = "<group>"; };
+		27355A125EF3B8DF2F559ADE /* FilterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterViewController.swift; sourceTree = "<group>"; };
+		32720A141F821474CD43D1C3 /* AnimeListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeListViewController.swift; sourceTree = "<group>"; };
+		3A099A46D5D9388FEA0902FA /* ViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewState.swift; sourceTree = "<group>"; };
+		3FE2FC609CD8709D7F56642C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		45E711A2CC2DA19997750CA8 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
+		4682655399C154A7A783E5A6 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		64D35E4BDA5C29887F1764A1 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		882F59EA42C4BFCC88E8E23E /* AnimeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeService.swift; sourceTree = "<group>"; };
+		9012672BEEA77CCEE3B28E00 /* NetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkError.swift; sourceTree = "<group>"; };
+		9E553B308374F7C6B53CE4F8 /* AnimeShelf.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AnimeShelf.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A222AA721370B74A125B9DF5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A289C9F8486186C8A3214832 /* AnimeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeCell.swift; sourceTree = "<group>"; };
+		E1B434708D6ACC21F599C2F7 /* AnimeDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeDetailViewController.swift; sourceTree = "<group>"; };
+		F8B0FD063312EDABA92D7DB2 /* Anime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Anime.swift; sourceTree = "<group>"; };
+		FCAF2498066619CB37C8B0D1 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		89E675E5C9B5DB44B62EA359 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E77264E1BA9DF1B08621D9F6 /* Kingfisher in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6C3BE12AD010E8B30242E0E7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A289C9F8486186C8A3214832 /* AnimeCell.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6C8AD2465AB759A18EB0EE96 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				882F59EA42C4BFCC88E8E23E /* AnimeService.swift */,
+				9012672BEEA77CCEE3B28E00 /* NetworkError.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		7DBDEFE7B3BFE3BEAD05CFD6 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3FE2FC609CD8709D7F56642C /* Assets.xcassets */,
+				A222AA721370B74A125B9DF5 /* Info.plist */,
+				64D35E4BDA5C29887F1764A1 /* LaunchScreen.storyboard */,
+				45E711A2CC2DA19997750CA8 /* Main.storyboard */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		888313451B433C66D128D326 = {
+			isa = PBXGroup;
+			children = (
+				97601408236436653AECFBAB /* AnimeShelf */,
+				B22559F4D42675D7DCBDCC0C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8D6AD04926C315789BE8FC60 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F8B0FD063312EDABA92D7DB2 /* Anime.swift */,
+				265467CA81E83779BBC15476 /* AnimeFilter.swift */,
+				3A099A46D5D9388FEA0902FA /* ViewState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		97601408236436653AECFBAB /* AnimeShelf */ = {
+			isa = PBXGroup;
+			children = (
+				D44DFAB846D250209AB061C2 /* App */,
+				8D6AD04926C315789BE8FC60 /* Models */,
+				6C8AD2465AB759A18EB0EE96 /* Networking */,
+				7DBDEFE7B3BFE3BEAD05CFD6 /* Resources */,
+				C54AAE4708A9C87827068AC7 /* Scenes */,
+				6C3BE12AD010E8B30242E0E7 /* Views */,
+			);
+			path = AnimeShelf;
+			sourceTree = "<group>";
+		};
+		B22559F4D42675D7DCBDCC0C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9E553B308374F7C6B53CE4F8 /* AnimeShelf.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C54AAE4708A9C87827068AC7 /* Scenes */ = {
+			isa = PBXGroup;
+			children = (
+				E1B434708D6ACC21F599C2F7 /* AnimeDetailViewController.swift */,
+				32720A141F821474CD43D1C3 /* AnimeListViewController.swift */,
+				27355A125EF3B8DF2F559ADE /* FilterViewController.swift */,
+			);
+			path = Scenes;
+			sourceTree = "<group>";
+		};
+		D44DFAB846D250209AB061C2 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FCAF2498066619CB37C8B0D1 /* AppDelegate.swift */,
+				4682655399C154A7A783E5A6 /* SceneDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A9378B20D872FBD8A2287886 /* AnimeShelf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CC87DA490DA4FF962AB000E3 /* Build configuration list for PBXNativeTarget "AnimeShelf" */;
+			buildPhases = (
+				87B722B4AA59E41C53AE9E80 /* Sources */,
+				BAA853E3EFE1F1C053AB824B /* Resources */,
+				89E675E5C9B5DB44B62EA359 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AnimeShelf;
+			packageProductDependencies = (
+				8A8599A69A440BB37EF011FD /* Kingfisher */,
+			);
+			productName = AnimeShelf;
+			productReference = 9E553B308374F7C6B53CE4F8 /* AnimeShelf.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CB2FF8EF578182578F71722F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A9378B20D872FBD8A2287886 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 562F4F0DC1FA3E3C9A296271 /* Build configuration list for PBXProject "AnimeShelf" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 888313451B433C66D128D326;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				981F19E05AD5BC604D0AAE0B /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B22559F4D42675D7DCBDCC0C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A9378B20D872FBD8A2287886 /* AnimeShelf */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BAA853E3EFE1F1C053AB824B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1654FDD5CC20F6C98A7FBBA1 /* Assets.xcassets in Resources */,
+				7320A1A0492ABF63D995533E /* LaunchScreen.storyboard in Resources */,
+				CCAC04FA152234C56D069740 /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		87B722B4AA59E41C53AE9E80 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				82AFA3D07581193B8BA5B4C3 /* Anime.swift in Sources */,
+				A423781A5C2BAB807D5DEFD0 /* AnimeCell.swift in Sources */,
+				D02C36028C74B58E574431A5 /* AnimeDetailViewController.swift in Sources */,
+				44C9AB74BFD0168360508399 /* AnimeFilter.swift in Sources */,
+				95B52F7B713670D2E54BCA43 /* AnimeListViewController.swift in Sources */,
+				80195C9BDFF4ECC4CE71B9C7 /* AnimeService.swift in Sources */,
+				A3F3792A9BAE8DEFA9834E2A /* AppDelegate.swift in Sources */,
+				9E8C8F8AD0FDD250AEC32028 /* FilterViewController.swift in Sources */,
+				0DD1822FE237D7C2542E147D /* NetworkError.swift in Sources */,
+				C8AD1C80AFB82C0B5EC13613 /* SceneDelegate.swift in Sources */,
+				C7D5FC65DF5CA659EFEA72EF /* ViewState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6F737CE44E9F3AFF67B96543 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A465F71087F37C31BAD11E95 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = AnimeShelf/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.animeshelf.AnimeShelf;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A91AFB427643482850A5445B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = AnimeShelf/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.animeshelf.AnimeShelf;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C114D0D6E35DF9F43F86D1FA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		562F4F0DC1FA3E3C9A296271 /* Build configuration list for PBXProject "AnimeShelf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F737CE44E9F3AFF67B96543 /* Debug */,
+				C114D0D6E35DF9F43F86D1FA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CC87DA490DA4FF962AB000E3 /* Build configuration list for PBXNativeTarget "AnimeShelf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A465F71087F37C31BAD11E95 /* Debug */,
+				A91AFB427643482850A5445B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		981F19E05AD5BC604D0AAE0B /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8A8599A69A440BB37EF011FD /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 981F19E05AD5BC604D0AAE0B /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = CB2FF8EF578182578F71722F /* Project object */;
+}
