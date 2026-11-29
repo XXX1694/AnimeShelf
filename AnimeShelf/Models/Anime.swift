@@ -34,3 +34,36 @@ struct PosterImage: Decodable {
     let large: URL?
 }
 
+// MARK: - Display
+
+extension Anime {
+
+    var title: String {
+        attributes.title
+    }
+
+    var ratingText: String {
+        guard let text = attributes.averageRating, let rating = Double(text) else {
+            return "No rating"
+        }
+        return String(format: "★ %.1f / 10", rating / 10)
+    }
+
+    var detailsText: String {
+        var parts: [String] = []
+        if let subtype = attributes.subtype {
+            parts.append(subtype.uppercased())
+        }
+        if let startDate = attributes.startDate {
+            parts.append(String(startDate.prefix(4)))
+        }
+        if let episodes = attributes.episodeCount {
+            parts.append(episodes == 1 ? "1 episode" : "\(episodes) episodes")
+        }
+        return parts.joined(separator: " · ")
+    }
+
+    var synopsisText: String {
+        attributes.synopsis ?? "No description."
+    }
+}
