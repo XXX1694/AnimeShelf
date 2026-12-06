@@ -4,8 +4,10 @@ final class AnimeListViewController: UIViewController {
 
     // MARK: - Outlets
 
+    @IBOutlet private weak var genreCollectionView: UICollectionView!
     @IBOutlet private weak var tableView: UITableView!
     @IBOutlet private weak var activityIndicator: UIActivityIndicatorView!
+    @IBOutlet private weak var pageActivityIndicator: UIActivityIndicatorView!
     @IBOutlet private weak var messageStackView: UIStackView!
     @IBOutlet private weak var messageLabel: UILabel!
     @IBOutlet private weak var retryButton: UIButton!
@@ -13,22 +15,40 @@ final class AnimeListViewController: UIViewController {
     // MARK: - Properties
 
     private let service = AnimeService()
+    private let preferences = GenrePreferences()
     private var animeList: [Anime] = []
     private var favoriteIDs: Set<String> = []
     private var filter = AnimeFilter()
+    private var genres: [Genre]?
+    private var nextOffset = 0
+    private var hasMorePages = false
+    private var isLoadingPage = false
+    private var requestID = 0
 
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
         tableView.dataSource = self
-        loadAnime()
+        tableView.delegate = self
+        genreCollectionView.dataSource = self
+        genreCollectionView.delegate = self
+        genreCollectionView.contentInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
+        genreCollectionView.register(GenreChipCell.nib, forCellWithReuseIdentifier: GenreChipCell.reuseIdentifier)
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         if let selectedIndexPath = tableView.indexPathForSelectedRow {
             tableView.deselectRow(at: selectedIndexPath, animated: animated)
+        }
+        updateGenresIfNeeded()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if preferences.savedGenres == nil {
+            performSegue(withIdentifier: "showOnboarding", sender: nil)
         }
     }
 
@@ -55,6 +75,11 @@ final class AnimeListViewController: UIViewController {
             else { return }
             filterViewController.filter = filter
             filterViewController.delegate = self
+        case "showOnboarding":
+            guard let genresViewController = segue.destination as? GenresViewController else { return }
+            genresViewController.onSave = { [weak genresViewController] in
+                genresViewController?.dismiss(animated: true)
+            }
         default:
             break
         }
@@ -66,22 +91,59 @@ final class AnimeListViewController: UIViewController {
         loadAnime()
     }
 
-    // MARK: - Private
+    // MARK: - Loading
+
+    private func updateGenresIfNeeded() {
+        guard let savedGenres = preferences.savedGenres, savedGenres != genres else { return }
+        genres = savedGenres
+        filter.genre = nil
+        genreCollectionView.reloadData()
+        genreCollectionView.selectItem(at: IndexPath(item: 0, section: 0), animated: false, scrollPosition: .left)
+        loadAnime()
+    }
 
     private func loadAnime() {
+        requestID += 1
+        animeList = []
+        nextOffset = 0
+        hasMorePages = false
         render(.loading)
-        service.fetchAnime(filter: filter) { [weak self] result in
-            guard let self else { return }
+        loadPage()
+    }
+
+    private func loadNextPageIfNeeded(for indexPath: IndexPath) {
+        guard indexPath.row == animeList.count - 1, hasMorePages, !isLoadingPage else { return }
+        pageActivityIndicator.startAnimating()
+        loadPage()
+    }
+
+    private func loadPage() {
+        isLoadingPage = true
+        let currentRequestID = requestID
+        service.fetchAnime(filter: filter, offset: nextOffset) { [weak self] result in
+            guard let self, currentRequestID == self.requestID else { return }
+            self.isLoadingPage = false
+            self.pageActivityIndicator.stopAnimating()
             switch result {
-            case .success(let list):
-                self.animeList = list
-                self.render(list.isEmpty ? .empty : .loaded)
+            case .success(let page):
+                let isFirstPage = self.animeList.isEmpty
+                self.animeList += page.items
+                self.nextOffset += page.items.count
+                self.hasMorePages = page.hasMore
+                if isFirstPage {
+                    self.render(page.items.isEmpty ? .empty : .loaded)
+                } else {
+                    self.tableView.reloadData()
+                }
             case .failure(let error):
-                self.animeList = []
-                self.render(.error(error.message))
+                if self.animeList.isEmpty {
+                    self.render(.error(error.message))
+                }
             }
         }
     }
+
+    // MARK: - State
 
     private func render(_ state: ViewState) {
         switch state {
@@ -110,6 +172,8 @@ final class AnimeListViewController: UIViewController {
         retryButton.isHidden = !canRetry
     }
 
+    // MARK: - Favorites
+
     private func setFavorite(_ isFavorite: Bool, for animeID: String) {
         if isFavorite {
             favoriteIDs.insert(animeID)
@@ -119,6 +183,13 @@ final class AnimeListViewController: UIViewController {
         if let row = animeList.firstIndex(where: { $0.id == animeID }) {
             tableView.reloadRows(at: [IndexPath(row: row, section: 0)], with: .none)
         }
+    }
+
+    // MARK: - Genres
+
+    private func genre(at indexPath: IndexPath) -> Genre? {
+        guard indexPath.item > 0, let genres else { return nil }
+        return genres[indexPath.item - 1]
     }
 }
 
@@ -135,6 +206,40 @@ extension AnimeListViewController: UITableViewDataSource {
         let anime = animeList[indexPath.row]
         cell.configure(with: anime, isFavorite: favoriteIDs.contains(anime.id))
         return cell
+    }
+}
+
+// MARK: - UITableViewDelegate
+
+extension AnimeListViewController: UITableViewDelegate {
+
+    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        loadNextPageIfNeeded(for: indexPath)
+    }
+}
+
+// MARK: - UICollectionViewDataSource
+
+extension AnimeListViewController: UICollectionViewDataSource {
+
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        (genres?.count ?? 0) + 1
+    }
+
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: GenreChipCell.reuseIdentifier, for: indexPath) as! GenreChipCell
+        cell.configure(title: genre(at: indexPath)?.title ?? "All")
+        return cell
+    }
+}
+
+// MARK: - UICollectionViewDelegate
+
+extension AnimeListViewController: UICollectionViewDelegate {
+
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        filter.genre = genre(at: indexPath)
+        loadAnime()
     }
 }
 
