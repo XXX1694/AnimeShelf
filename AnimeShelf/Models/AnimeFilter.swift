@@ -4,6 +4,7 @@ struct AnimeFilter {
     var sortOrder: SortOrder = .popularity
     var type: AnimeType = .all
     var onlyFinished = false
+    var genre: Genre?
 }
 
 enum SortOrder: Int {
