@@ -33,11 +33,10 @@ final class FilterViewController: UIViewController {
     }
 
     @IBAction private func applyTapped(_ sender: UIBarButtonItem) {
-        let newFilter = AnimeFilter(
-            sortOrder: SortOrder(rawValue: sortControl.selectedSegmentIndex) ?? .popularity,
-            type: AnimeType(rawValue: typeControl.selectedSegmentIndex) ?? .all,
-            onlyFinished: finishedSwitch.isOn
-        )
+        var newFilter = filter
+        newFilter.sortOrder = SortOrder(rawValue: sortControl.selectedSegmentIndex) ?? .popularity
+        newFilter.type = AnimeType(rawValue: typeControl.selectedSegmentIndex) ?? .all
+        newFilter.onlyFinished = finishedSwitch.isOn
         delegate?.filterViewController(self, didApply: newFilter)
         dismiss(animated: true)
     }
