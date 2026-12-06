@@ -2,6 +2,16 @@ import Foundation
 
 struct AnimeListResponse: Decodable {
     let data: [Anime]
+    let links: PageLinks?
+}
+
+struct PageLinks: Decodable {
+    let next: String?
+}
+
+struct AnimePage {
+    let items: [Anime]
+    let hasMore: Bool
 }
 
 struct Anime: Decodable {
