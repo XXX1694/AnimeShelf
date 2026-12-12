@@ -449,33 +449,45 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-sv-001">
-                                <rect key="frame" x="20" y="83" width="353" height="87"/>
-                                <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pick your favorite genres" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-lb-001">
-                                        <rect key="frame" x="0.0" y="0.0" width="353" height="34"/>
-                                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
-                                        <nil key="textColor"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="They will appear on the main screen. You can change them later in your profile." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-lb-002">
-                                        <rect key="frame" x="0.0" y="42" width="353" height="45"/>
-                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
-                                        <color key="textColor" systemColor="secondaryLabelColor"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                </subviews>
-                            </stackView>
-                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-cv-001">
-                                <rect key="frame" x="20" y="194" width="353" height="558"/>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-sp-001" customClass="GenreSphereView" customModule="AnimeShelf" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="8" id="GEN-fl-001">
-                                    <size key="itemSize" width="80" height="37"/>
-                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
-                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
-                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
-                                </collectionViewFlowLayout>
-                            </collectionView>
+                            </view>
+                            <visualEffectView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-bl-001">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="174"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="GEN-bc-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="174"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                    <subviews>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-sv-001">
+                                            <rect key="frame" x="20" y="71" width="353" height="87"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pick your favorite genres" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-lb-001">
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="34"/>
+                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Drag around and tap the genres you like. You can change them later in your profile." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-lb-002">
+                                                    <rect key="frame" x="0.0" y="40" width="353" height="47"/>
+                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                </view>
+                                <blurEffect style="systemMaterial"/>
+                            </visualEffectView>
+                            <visualEffectView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-bb-001">
+                                <rect key="frame" x="0.0" y="752" width="393" height="100"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="GEN-bbc-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="100"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                </view>
+                                <blurEffect style="systemMaterial"/>
+                            </visualEffectView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-bt-001">
                                 <rect key="frame" x="20" y="768" width="353" height="50"/>
                                 <constraints>
@@ -491,21 +503,29 @@
                         <viewLayoutGuide key="safeArea" id="GEN-sa-001"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="GEN-sv-001" firstAttribute="top" secondItem="GEN-sa-001" secondAttribute="top" constant="24" id="GEN-c-002"/>
+                            <constraint firstItem="GEN-sp-001" firstAttribute="top" secondItem="GEN-vw-001" secondAttribute="top" id="GEN-c-012"/>
+                            <constraint firstItem="GEN-sp-001" firstAttribute="leading" secondItem="GEN-vw-001" secondAttribute="leading" id="GEN-c-013"/>
+                            <constraint firstAttribute="trailing" secondItem="GEN-sp-001" secondAttribute="trailing" id="GEN-c-014"/>
+                            <constraint firstAttribute="bottom" secondItem="GEN-sp-001" secondAttribute="bottom" id="GEN-c-015"/>
+                            <constraint firstItem="GEN-bl-001" firstAttribute="top" secondItem="GEN-vw-001" secondAttribute="top" id="GEN-c-016"/>
+                            <constraint firstItem="GEN-bl-001" firstAttribute="leading" secondItem="GEN-vw-001" secondAttribute="leading" id="GEN-c-017"/>
+                            <constraint firstAttribute="trailing" secondItem="GEN-bl-001" secondAttribute="trailing" id="GEN-c-018"/>
+                            <constraint firstItem="GEN-sv-001" firstAttribute="top" secondItem="GEN-sa-001" secondAttribute="top" constant="12" id="GEN-c-002"/>
                             <constraint firstItem="GEN-sv-001" firstAttribute="leading" secondItem="GEN-sa-001" secondAttribute="leading" constant="20" id="GEN-c-003"/>
                             <constraint firstItem="GEN-sa-001" firstAttribute="trailing" secondItem="GEN-sv-001" secondAttribute="trailing" constant="20" id="GEN-c-004"/>
-                            <constraint firstItem="GEN-cv-001" firstAttribute="top" secondItem="GEN-sv-001" secondAttribute="bottom" constant="24" id="GEN-c-005"/>
-                            <constraint firstItem="GEN-cv-001" firstAttribute="leading" secondItem="GEN-sa-001" secondAttribute="leading" constant="20" id="GEN-c-006"/>
-                            <constraint firstItem="GEN-sa-001" firstAttribute="trailing" secondItem="GEN-cv-001" secondAttribute="trailing" constant="20" id="GEN-c-007"/>
-                            <constraint firstItem="GEN-bt-001" firstAttribute="top" secondItem="GEN-cv-001" secondAttribute="bottom" constant="16" id="GEN-c-008"/>
+                            <constraint firstItem="GEN-bl-001" firstAttribute="bottom" secondItem="GEN-sv-001" secondAttribute="bottom" constant="16" id="GEN-c-005"/>
                             <constraint firstItem="GEN-bt-001" firstAttribute="leading" secondItem="GEN-sa-001" secondAttribute="leading" constant="20" id="GEN-c-009"/>
                             <constraint firstItem="GEN-sa-001" firstAttribute="trailing" secondItem="GEN-bt-001" secondAttribute="trailing" constant="20" id="GEN-c-010"/>
                             <constraint firstItem="GEN-sa-001" firstAttribute="bottom" secondItem="GEN-bt-001" secondAttribute="bottom" constant="16" id="GEN-c-011"/>
+                            <constraint firstItem="GEN-bb-001" firstAttribute="top" secondItem="GEN-bt-001" secondAttribute="top" constant="-16" id="GEN-c-019"/>
+                            <constraint firstItem="GEN-bb-001" firstAttribute="leading" secondItem="GEN-vw-001" secondAttribute="leading" id="GEN-c-020"/>
+                            <constraint firstAttribute="trailing" secondItem="GEN-bb-001" secondAttribute="trailing" id="GEN-c-021"/>
+                            <constraint firstAttribute="bottom" secondItem="GEN-bb-001" secondAttribute="bottom" id="GEN-c-022"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="GEN-ni-001"/>
                     <connections>
-                        <outlet property="collectionView" destination="GEN-cv-001" id="GEN-o-001"/>
+                        <outlet property="sphereView" destination="GEN-sp-001" id="GEN-o-001"/>
                         <outlet property="saveButton" destination="GEN-bt-001" id="GEN-o-002"/>
                     </connections>
                 </viewController>
