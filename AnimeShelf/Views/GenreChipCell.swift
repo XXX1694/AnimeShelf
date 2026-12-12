@@ -34,7 +34,9 @@ final class GenreChipCell: UICollectionViewCell {
     }
 
     private func updateAppearance() {
-        contentView.backgroundColor = isSelected ? tintColor : .secondarySystemBackground
-        titleLabel.textColor = isSelected ? .white : .label
+        contentView.backgroundColor = ChipStyle.backgroundColor(isSelected: isSelected, tintColor: tintColor)
+        contentView.layer.borderColor = ChipStyle.borderColor(isSelected: isSelected, tintColor: tintColor).cgColor
+        contentView.layer.borderWidth = ChipStyle.borderWidth
+        titleLabel.textColor = ChipStyle.textColor(isSelected: isSelected)
     }
 }
