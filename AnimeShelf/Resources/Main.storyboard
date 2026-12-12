@@ -450,7 +450,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-sp-001" customClass="GenreSphereView" customModule="AnimeShelf" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <rect key="frame" x="0.0" y="174" width="393" height="578"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
                             <visualEffectView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-bl-001">
@@ -503,10 +503,10 @@
                         <viewLayoutGuide key="safeArea" id="GEN-sa-001"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="GEN-sp-001" firstAttribute="top" secondItem="GEN-vw-001" secondAttribute="top" id="GEN-c-012"/>
+                            <constraint firstItem="GEN-sp-001" firstAttribute="top" secondItem="GEN-bl-001" secondAttribute="bottom" id="GEN-c-012"/>
                             <constraint firstItem="GEN-sp-001" firstAttribute="leading" secondItem="GEN-vw-001" secondAttribute="leading" id="GEN-c-013"/>
                             <constraint firstAttribute="trailing" secondItem="GEN-sp-001" secondAttribute="trailing" id="GEN-c-014"/>
-                            <constraint firstAttribute="bottom" secondItem="GEN-sp-001" secondAttribute="bottom" id="GEN-c-015"/>
+                            <constraint firstItem="GEN-bb-001" firstAttribute="top" secondItem="GEN-sp-001" secondAttribute="bottom" id="GEN-c-015"/>
                             <constraint firstItem="GEN-bl-001" firstAttribute="top" secondItem="GEN-vw-001" secondAttribute="top" id="GEN-c-016"/>
                             <constraint firstItem="GEN-bl-001" firstAttribute="leading" secondItem="GEN-vw-001" secondAttribute="leading" id="GEN-c-017"/>
                             <constraint firstAttribute="trailing" secondItem="GEN-bl-001" secondAttribute="trailing" id="GEN-c-018"/>
