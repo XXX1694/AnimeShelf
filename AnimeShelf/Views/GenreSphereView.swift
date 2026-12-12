@@ -21,7 +21,7 @@ final class GenreSphereView: UIView {
 
     private let rowHeight: CGFloat = 56
     private let chipSpacing: CGFloat = 12
-    private let curvature: CGFloat = 0.95
+    private let curvature: CGFloat = 0.6
     private let edgeFade: CGFloat = 48
     private let rowShift: CGFloat = 47
     private let friction: CGFloat = 0.95
@@ -179,7 +179,7 @@ final class GenreSphereView: UIView {
             let depth = isVisible ? cos(angle) : 0
 
             chip.button.center = CGPoint(x: center.x + dx * pull, y: center.y + dy * pull)
-            let scale = 0.35 + 0.65 * depth
+            let scale = 0.5 + 0.5 * depth
             chip.button.transform = CGAffineTransform(scaleX: scale, y: scale)
             chip.button.alpha = min(1, depth * 1.6)
             chip.button.isUserInteractionEnabled = depth > 0.25
