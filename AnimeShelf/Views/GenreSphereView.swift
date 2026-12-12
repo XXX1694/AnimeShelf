@@ -21,10 +21,14 @@ final class GenreSphereView: UIView {
 
     private let rowHeight: CGFloat = 56
     private let chipSpacing: CGFloat = 12
-    private let sphereRadiusRatio: CGFloat = 0.45
+    private let curvature: CGFloat = 0.95
+    private let edgeFade: CGFloat = 48
     private let rowShift: CGFloat = 47
     private let friction: CGFloat = 0.95
 
+    private let canvas = UIView()
+    private let horizontalFade = CAGradientLayer()
+    private let verticalFade = CAGradientLayer()
     private var chips: [Chip] = []
     private var tileHeight: CGFloat = 0
     private var builtForSize: CGSize = .zero
@@ -46,8 +50,10 @@ final class GenreSphereView: UIView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
+        canvas.frame = bounds
         if bounds.size != builtForSize {
             buildChips()
+            updateFades()
         }
         layoutChips()
     }
@@ -68,6 +74,11 @@ final class GenreSphereView: UIView {
 
     private func setUp() {
         clipsToBounds = true
+        addSubview(canvas)
+        canvas.layer.mask = horizontalFade
+        layer.mask = verticalFade
+        horizontalFade.startPoint = CGPoint(x: 0, y: 0.5)
+        horizontalFade.endPoint = CGPoint(x: 1, y: 0.5)
         addGestureRecognizer(UIPanGestureRecognizer(target: self, action: #selector(handlePan(_:))))
     }
 
@@ -95,12 +106,24 @@ final class GenreSphereView: UIView {
             let y = CGFloat(row) * rowHeight + rowHeight / 2
             let shift = CGFloat(row) * rowShift
             for item in rowButtons {
-                addSubview(item.button)
+                canvas.addSubview(item.button)
                 chips.append(Chip(genre: item.genre, button: item.button, rowWidth: x, baseCenter: CGPoint(x: item.x + shift, y: y)))
             }
         }
         tileHeight = CGFloat(rowsCount) * rowHeight
         updateChipStyles()
+    }
+
+    private func updateFades() {
+        let colors = [UIColor.clear.cgColor, UIColor.black.cgColor, UIColor.black.cgColor, UIColor.clear.cgColor]
+        let fadeX = NSNumber(value: Double(min(edgeFade / bounds.width, 0.5)))
+        let fadeY = NSNumber(value: Double(min(edgeFade / bounds.height, 0.5)))
+        horizontalFade.frame = bounds
+        horizontalFade.colors = colors
+        horizontalFade.locations = [0, fadeX, NSNumber(value: 1 - fadeX.doubleValue), 1]
+        verticalFade.frame = bounds
+        verticalFade.colors = colors
+        verticalFade.locations = [0, fadeY, NSNumber(value: 1 - fadeY.doubleValue), 1]
     }
 
     private func makeButton(for genre: Genre) -> UIButton {
@@ -139,21 +162,27 @@ final class GenreSphereView: UIView {
 
     private func layoutChips() {
         let center = CGPoint(x: bounds.midX, y: bounds.midY)
-        let radius = max(bounds.width, bounds.height) * sphereRadiusRatio
+        let halfWidth = bounds.width / 2
+        let halfHeight = bounds.height / 2
+        guard halfWidth > 0, halfHeight > 0 else { return }
 
         for chip in chips {
             let flatX = wrapped(chip.baseCenter.x + offset.x, period: chip.rowWidth, start: -100)
             let flatY = wrapped(chip.baseCenter.y + offset.y, period: tileHeight, start: -rowHeight)
             let dx = flatX - center.x
             let dy = flatY - center.y
-            let angle = min(sqrt(dx * dx + dy * dy) / radius, .pi / 2)
+            let normalizedX = dx / halfWidth
+            let normalizedY = dy / halfHeight
+            let angle = sqrt(normalizedX * normalizedX + normalizedY * normalizedY) * curvature
+            let isVisible = angle < .pi / 2
             let pull = angle > 0 ? sin(angle) / angle : 1
-            let depth = cos(angle)
+            let depth = isVisible ? cos(angle) : 0
 
             chip.button.center = CGPoint(x: center.x + dx * pull, y: center.y + dy * pull)
-            let scale = 0.5 + 0.5 * depth
+            let scale = 0.35 + 0.65 * depth
             chip.button.transform = CGAffineTransform(scaleX: scale, y: scale)
-            chip.button.alpha = 0.3 + 0.7 * depth
+            chip.button.alpha = min(1, depth * 1.6)
+            chip.button.isUserInteractionEnabled = depth > 0.25
         }
     }
 
