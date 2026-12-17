@@ -1,129 +1,92 @@
 import UIKit
 
-final class GenreSphereView: UIView {
+final class GenreSphereView: UIView, UIScrollViewDelegate {
 
     private struct Chip {
         let genre: Genre
         let button: UIButton
+        let position: CGPoint
         let rowWidth: CGFloat
-        let baseCenter: CGPoint
     }
 
     // MARK: - Properties
 
-    var onSelectionChanged: ((Set<Genre>) -> Void)?
+    var onSelectionChanged: (() -> Void)?
 
     var selectedGenres: Set<Genre> = [] {
         didSet {
-            updateChipStyles()
+            updateChipColors()
         }
     }
 
     private let rowHeight: CGFloat = 56
     private let chipSpacing: CGFloat = 12
-    private let curvature: CGFloat = 0.6
-    private let edgeFade: CGFloat = 48
-    private let rowShift: CGFloat = 47
-    private let friction: CGFloat = 0.95
+    private let curvature: CGFloat = 0.08
 
-    private let canvas = UIView()
-    private let horizontalFade = CAGradientLayer()
-    private let verticalFade = CAGradientLayer()
+    private let scrollView = ChipScrollView()
+    private let fadeMask = CAGradientLayer()
     private var chips: [Chip] = []
     private var tileHeight: CGFloat = 0
-    private var builtForSize: CGSize = .zero
-    private var offset: CGPoint = .zero
-    private var velocity: CGPoint = .zero
-    private var displayLink: CADisplayLink?
 
     // MARK: - Lifecycle
 
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        setUp()
-    }
-
     required init?(coder: NSCoder) {
         super.init(coder: coder)
-        setUp()
+        scrollView.delegate = self
+        scrollView.showsHorizontalScrollIndicator = false
+        scrollView.showsVerticalScrollIndicator = false
+        addSubview(scrollView)
+
+        fadeMask.type = .radial
+        fadeMask.colors = [UIColor.black.cgColor, UIColor.black.cgColor, UIColor.clear.cgColor]
+        fadeMask.locations = [0, 0.75, 1]
+        fadeMask.startPoint = CGPoint(x: 0.5, y: 0.5)
+        fadeMask.endPoint = CGPoint(x: 1.1, y: 1)
+        layer.mask = fadeMask
     }
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        canvas.frame = bounds
-        if bounds.size != builtForSize {
-            buildChips()
-            updateFades()
-        }
-        layoutChips()
+        guard scrollView.frame.size != bounds.size else { return }
+        scrollView.frame = bounds
+        fadeMask.frame = bounds
+        createChips()
+        scrollView.contentSize = CGSize(width: bounds.width * 1000, height: bounds.height * 1000)
+        scrollView.contentOffset = CGPoint(x: bounds.width * 500, y: bounds.height * 500)
+        placeChips()
     }
 
-    override func didMoveToWindow() {
-        super.didMoveToWindow()
-        if window == nil {
-            stopDeceleration()
-        }
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        placeChips()
     }
 
-    override func tintColorDidChange() {
-        super.tintColorDidChange()
-        updateChipStyles()
-    }
+    // MARK: - Chips
 
-    // MARK: - Building
-
-    private func setUp() {
-        clipsToBounds = true
-        addSubview(canvas)
-        canvas.layer.mask = horizontalFade
-        layer.mask = verticalFade
-        horizontalFade.startPoint = CGPoint(x: 0, y: 0.5)
-        horizontalFade.endPoint = CGPoint(x: 1, y: 0.5)
-        addGestureRecognizer(UIPanGestureRecognizer(target: self, action: #selector(handlePan(_:))))
-    }
-
-    private func buildChips() {
+    private func createChips() {
         chips.forEach { $0.button.removeFromSuperview() }
         chips = []
-        builtForSize = bounds.size
-        guard bounds.width > 0, bounds.height > 0 else { return }
 
-        let genres = Genre.allCases
-        let minimumRowWidth = bounds.width + 200
-        let rowsCount = Int(ceil((bounds.height + rowHeight * 2) / rowHeight))
+        let rowsCount = Int(bounds.height / rowHeight) + 2
+        tileHeight = CGFloat(rowsCount) * rowHeight
         var genreIndex = 0
 
         for row in 0..<rowsCount {
+            let y = CGFloat(row) * rowHeight + rowHeight / 2
             var rowButtons: [(genre: Genre, button: UIButton, x: CGFloat)] = []
             var x: CGFloat = 0
-            while x < minimumRowWidth {
-                let genre = genres[genreIndex % genres.count]
+            while x < bounds.width + 200 {
+                let genre = Genre.allCases[genreIndex % Genre.allCases.count]
                 let button = makeButton(for: genre)
                 rowButtons.append((genre, button, x + button.bounds.width / 2))
                 x += button.bounds.width + chipSpacing
                 genreIndex += 1
             }
-            let y = CGFloat(row) * rowHeight + rowHeight / 2
-            let shift = CGFloat(row) * rowShift
             for item in rowButtons {
-                canvas.addSubview(item.button)
-                chips.append(Chip(genre: item.genre, button: item.button, rowWidth: x, baseCenter: CGPoint(x: item.x + shift, y: y)))
+                scrollView.addSubview(item.button)
+                chips.append(Chip(genre: item.genre, button: item.button, position: CGPoint(x: item.x, y: y), rowWidth: x))
             }
         }
-        tileHeight = CGFloat(rowsCount) * rowHeight
-        updateChipStyles()
-    }
-
-    private func updateFades() {
-        let colors = [UIColor.clear.cgColor, UIColor.black.cgColor, UIColor.black.cgColor, UIColor.clear.cgColor]
-        let fadeX = NSNumber(value: Double(min(edgeFade / bounds.width, 0.5)))
-        let fadeY = NSNumber(value: Double(min(edgeFade / bounds.height, 0.5)))
-        horizontalFade.frame = bounds
-        horizontalFade.colors = colors
-        horizontalFade.locations = [0, fadeX, NSNumber(value: 1 - fadeX.doubleValue), 1]
-        verticalFade.frame = bounds
-        verticalFade.colors = colors
-        verticalFade.locations = [0, fadeY, NSNumber(value: 1 - fadeY.doubleValue), 1]
+        updateChipColors()
     }
 
     private func makeButton(for genre: Genre) -> UIButton {
@@ -133,20 +96,11 @@ final class GenreSphereView: UIView {
         configuration.contentInsets = NSDirectionalEdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16)
         configuration.background.strokeWidth = ChipStyle.borderWidth
         let button = UIButton(configuration: configuration)
-        button.bounds.size = button.intrinsicContentSize
+        button.sizeToFit()
         button.addAction(UIAction { [weak self] _ in
             self?.toggle(genre)
         }, for: .touchUpInside)
         return button
-    }
-
-    private func updateChipStyles() {
-        for chip in chips {
-            let isSelected = selectedGenres.contains(chip.genre)
-            chip.button.configuration?.baseBackgroundColor = ChipStyle.backgroundColor(isSelected: isSelected, tintColor: tintColor)
-            chip.button.configuration?.baseForegroundColor = ChipStyle.textColor(isSelected: isSelected)
-            chip.button.configuration?.background.strokeColor = ChipStyle.borderColor(isSelected: isSelected, tintColor: tintColor)
-        }
     }
 
     private func toggle(_ genre: Genre) {
@@ -155,85 +109,49 @@ final class GenreSphereView: UIView {
         } else {
             selectedGenres.insert(genre)
         }
-        onSelectionChanged?(selectedGenres)
+        onSelectionChanged?()
     }
 
-    // MARK: - Layout
-
-    private func layoutChips() {
-        let center = CGPoint(x: bounds.midX, y: bounds.midY)
-        let halfWidth = bounds.width / 2
-        let halfHeight = bounds.height / 2
-        guard halfWidth > 0, halfHeight > 0 else { return }
-
+    private func updateChipColors() {
         for chip in chips {
-            let flatX = wrapped(chip.baseCenter.x + offset.x, period: chip.rowWidth, start: -100)
-            let flatY = wrapped(chip.baseCenter.y + offset.y, period: tileHeight, start: -rowHeight)
-            let dx = flatX - center.x
-            let dy = flatY - center.y
-            let normalizedX = dx / halfWidth
-            let normalizedY = dy / halfHeight
-            let angle = sqrt(normalizedX * normalizedX + normalizedY * normalizedY) * curvature
-            let isVisible = angle < .pi / 2
-            let pull = angle > 0 ? sin(angle) / angle : 1
-            let depth = isVisible ? cos(angle) : 0
-
-            chip.button.center = CGPoint(x: center.x + dx * pull, y: center.y + dy * pull)
-            let scale = 0.5 + 0.5 * depth
-            chip.button.transform = CGAffineTransform(scaleX: scale, y: scale)
-            chip.button.alpha = min(1, depth * 1.6)
-            chip.button.isUserInteractionEnabled = depth > 0.25
+            let isSelected = selectedGenres.contains(chip.genre)
+            chip.button.configuration?.baseBackgroundColor = ChipStyle.backgroundColor(isSelected: isSelected)
+            chip.button.configuration?.baseForegroundColor = ChipStyle.textColor(isSelected: isSelected)
+            chip.button.configuration?.background.strokeColor = ChipStyle.borderColor(isSelected: isSelected)
         }
     }
 
-    private func wrapped(_ value: CGFloat, period: CGFloat, start: CGFloat) -> CGFloat {
-        guard period > 0 else { return value }
+    // MARK: - Sphere
+
+    private func placeChips() {
+        let offset = scrollView.contentOffset
+        let center = CGPoint(x: bounds.midX, y: bounds.midY)
+
+        for chip in chips {
+            let x = repeating(chip.position.x - offset.x, around: center.x, every: chip.rowWidth)
+            let y = repeating(chip.position.y - offset.y, around: center.y, every: tileHeight)
+            let dx = (x - center.x) / center.x
+            let dy = (y - center.y) / center.y
+            let scale = 1 - curvature * (dx * dx + dy * dy)
+
+            chip.button.center = CGPoint(
+                x: offset.x + center.x + dx * center.x * scale,
+                y: offset.y + center.y + dy * center.y * scale
+            )
+            chip.button.transform = CGAffineTransform(scaleX: scale, y: scale)
+        }
+    }
+
+    private func repeating(_ value: CGFloat, around center: CGFloat, every period: CGFloat) -> CGFloat {
+        let start = center - period / 2
         let remainder = (value - start).truncatingRemainder(dividingBy: period)
         return (remainder < 0 ? remainder + period : remainder) + start
     }
+}
 
-    // MARK: - Scrolling
+private final class ChipScrollView: UIScrollView {
 
-    @objc private func handlePan(_ gesture: UIPanGestureRecognizer) {
-        switch gesture.state {
-        case .began:
-            stopDeceleration()
-        case .changed:
-            let translation = gesture.translation(in: self)
-            offset.x += translation.x
-            offset.y += translation.y
-            gesture.setTranslation(.zero, in: self)
-            layoutChips()
-        case .ended, .cancelled:
-            velocity = gesture.velocity(in: self)
-            startDeceleration()
-        default:
-            break
-        }
-    }
-
-    private func startDeceleration() {
-        stopDeceleration()
-        let link = CADisplayLink(target: self, selector: #selector(decelerationStep(_:)))
-        link.add(to: .main, forMode: .common)
-        displayLink = link
-    }
-
-    @objc private func decelerationStep(_ link: CADisplayLink) {
-        let frameDuration = CGFloat(link.targetTimestamp - link.timestamp)
-        offset.x += velocity.x * frameDuration
-        offset.y += velocity.y * frameDuration
-        let decay = pow(friction, frameDuration * 60)
-        velocity.x *= decay
-        velocity.y *= decay
-        layoutChips()
-        if abs(velocity.x) < 5 && abs(velocity.y) < 5 {
-            stopDeceleration()
-        }
-    }
-
-    private func stopDeceleration() {
-        displayLink?.invalidate()
-        displayLink = nil
+    override func touchesShouldCancel(in view: UIView) -> Bool {
+        true
     }
 }
