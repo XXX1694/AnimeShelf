@@ -10,6 +10,7 @@
 		0DD1822FE237D7C2542E147D /* NetworkError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9012672BEEA77CCEE3B28E00 /* NetworkError.swift */; };
 		121E2A7445B4688580E1FF2C /* GenreChipCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = E00CD84F9001890EB873B52D /* GenreChipCell.xib */; };
 		1654FDD5CC20F6C98A7FBBA1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3FE2FC609CD8709D7F56642C /* Assets.xcassets */; };
+		2D5505A2F4B0579262C06283 /* WatchedStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A7CB48032C1F72BC81DB31C /* WatchedStorage.swift */; };
 		36E8015311522024993DC7B0 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE6ED298D399C89BB54C0F05 /* ProfileViewController.swift */; };
 		44C9AB74BFD0168360508399 /* AnimeFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265467CA81E83779BBC15476 /* AnimeFilter.swift */; };
 		5785D99071E87D44DF4D626E /* GenresViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADB0C408F745094676D3FD6 /* GenresViewController.swift */; };
@@ -35,6 +36,7 @@
 /* Begin PBXFileReference section */
 		265467CA81E83779BBC15476 /* AnimeFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeFilter.swift; sourceTree = "<group>"; };
 		27355A125EF3B8DF2F559ADE /* FilterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterViewController.swift; sourceTree = "<group>"; };
+		2A7CB48032C1F72BC81DB31C /* WatchedStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchedStorage.swift; sourceTree = "<group>"; };
 		32720A141F821474CD43D1C3 /* AnimeListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeListViewController.swift; sourceTree = "<group>"; };
 		3A099A46D5D9388FEA0902FA /* ViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewState.swift; sourceTree = "<group>"; };
 		3FE2FC609CD8709D7F56642C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -75,6 +77,7 @@
 			isa = PBXGroup;
 			children = (
 				4220CDD929296609866968B7 /* GenrePreferences.swift */,
+				2A7CB48032C1F72BC81DB31C /* WatchedStorage.swift */,
 			);
 			path = Storage;
 			sourceTree = "<group>";
@@ -269,6 +272,7 @@
 				36E8015311522024993DC7B0 /* ProfileViewController.swift in Sources */,
 				C8AD1C80AFB82C0B5EC13613 /* SceneDelegate.swift in Sources */,
 				C7D5FC65DF5CA659EFEA72EF /* ViewState.swift in Sources */,
+				2D5505A2F4B0579262C06283 /* WatchedStorage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

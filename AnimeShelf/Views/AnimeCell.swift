@@ -10,6 +10,7 @@ final class AnimeCell: UITableViewCell {
     @IBOutlet private weak var detailsLabel: UILabel!
     @IBOutlet private weak var ratingLabel: UILabel!
     @IBOutlet private weak var favoriteImageView: UIImageView!
+    @IBOutlet private weak var watchedImageView: UIImageView!
 
     override func prepareForReuse() {
         super.prepareForReuse()
@@ -17,11 +18,12 @@ final class AnimeCell: UITableViewCell {
         posterImageView.image = nil
     }
 
-    func configure(with anime: Anime, isFavorite: Bool) {
+    func configure(with anime: Anime, isFavorite: Bool, isWatched: Bool) {
         titleLabel.text = anime.title
         detailsLabel.text = anime.detailsText
         ratingLabel.text = anime.ratingText
         favoriteImageView.isHidden = !isFavorite
+        watchedImageView.isHidden = !isWatched
         posterImageView.kf.setImage(with: anime.attributes.posterImage?.small)
     }
 }

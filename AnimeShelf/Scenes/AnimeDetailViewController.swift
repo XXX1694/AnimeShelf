@@ -10,6 +10,7 @@ final class AnimeDetailViewController: UIViewController {
     @IBOutlet private weak var detailsLabel: UILabel!
     @IBOutlet private weak var ratingLabel: UILabel!
     @IBOutlet private weak var favoriteButton: UIButton!
+    @IBOutlet private weak var watchedButton: UIButton!
     @IBOutlet private weak var synopsisLabel: UILabel!
 
     // MARK: - Properties
@@ -18,12 +19,15 @@ final class AnimeDetailViewController: UIViewController {
     var isFavorite = false
     var onFavoriteChanged: ((Bool) -> Void)?
 
+    private let watchedStorage = WatchedStorage()
+
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
         showAnime()
         updateFavoriteButton()
+        updateWatchedButton()
     }
 
     // MARK: - Actions
@@ -32,6 +36,12 @@ final class AnimeDetailViewController: UIViewController {
         isFavorite.toggle()
         updateFavoriteButton()
         onFavoriteChanged?(isFavorite)
+    }
+
+    @IBAction private func watchedButtonTapped(_ sender: UIButton) {
+        guard let anime else { return }
+        watchedStorage.toggle(anime.id)
+        updateWatchedButton()
     }
 
     // MARK: - Private
@@ -50,5 +60,13 @@ final class AnimeDetailViewController: UIViewController {
         let imageName = isFavorite ? "heart.fill" : "heart"
         favoriteButton.setTitle(title, for: .normal)
         favoriteButton.setImage(UIImage(systemName: imageName), for: .normal)
+    }
+
+    private func updateWatchedButton() {
+        let isWatched = anime.map { watchedStorage.isWatched($0.id) } ?? false
+        let title = isWatched ? "Watched" : "Mark as Watched"
+        let imageName = isWatched ? "checkmark.circle.fill" : "checkmark.circle"
+        watchedButton.setTitle(title, for: .normal)
+        watchedButton.setImage(UIImage(systemName: imageName), for: .normal)
     }
 }

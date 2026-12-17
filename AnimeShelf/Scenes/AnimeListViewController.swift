@@ -16,6 +16,7 @@ final class AnimeListViewController: UIViewController {
 
     private let service = AnimeService()
     private let preferences = GenrePreferences()
+    private let watchedStorage = WatchedStorage()
     private var animeList: [Anime] = []
     private var favoriteIDs: Set<String> = []
     private var filter = AnimeFilter()
@@ -39,9 +40,7 @@ final class AnimeListViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        if let selectedIndexPath = tableView.indexPathForSelectedRow {
-            tableView.deselectRow(at: selectedIndexPath, animated: animated)
-        }
+        tableView.reloadData()
         updateGenresIfNeeded()
     }
 
@@ -59,10 +58,8 @@ final class AnimeListViewController: UIViewController {
         case "showDetail":
             guard
                 let detailViewController = segue.destination as? AnimeDetailViewController,
-                let cell = sender as? UITableViewCell,
-                let indexPath = tableView.indexPath(for: cell)
+                let anime = anime(for: sender)
             else { return }
-            let anime = animeList[indexPath.row]
             detailViewController.anime = anime
             detailViewController.isFavorite = favoriteIDs.contains(anime.id)
             detailViewController.onFavoriteChanged = { [weak self] isFavorite in
@@ -181,6 +178,16 @@ final class AnimeListViewController: UIViewController {
         }
     }
 
+    // MARK: - Helpers
+
+    private func anime(for sender: Any?) -> Anime? {
+        if let anime = sender as? Anime {
+            return anime
+        }
+        guard let cell = sender as? UITableViewCell, let indexPath = tableView.indexPath(for: cell) else { return nil }
+        return animeList[indexPath.row]
+    }
+
     // MARK: - Genres
 
     private func genre(at indexPath: IndexPath) -> Genre? {
@@ -200,7 +207,7 @@ extension AnimeListViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: AnimeCell.reuseIdentifier, for: indexPath) as! AnimeCell
         let anime = animeList[indexPath.row]
-        cell.configure(with: anime, isFavorite: favoriteIDs.contains(anime.id))
+        cell.configure(with: anime, isFavorite: favoriteIDs.contains(anime.id), isWatched: watchedStorage.isWatched(anime.id))
         return cell
     }
 }
