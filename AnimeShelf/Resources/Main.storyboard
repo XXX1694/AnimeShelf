@@ -195,12 +195,20 @@
                                     <segue destination="NAV-fl-001" kind="presentation" identifier="showFilter" id="SEG-fl-001"/>
                                 </connections>
                             </barButtonItem>
+                            <barButtonItem image="dice" catalog="system" id="LST-bb-003">
+                                <accessibility key="accessibilityConfiguration" label="Random anime"/>
+                                <connections>
+                                    <action selector="randomButtonTapped:" destination="LST-vc-001" id="LST-a-002"/>
+                                </connections>
+                            </barButtonItem>
                         </rightBarButtonItems>
                     </navigationItem>
                     <connections>
                         <outlet property="activityIndicator" destination="LST-ai-001" id="LST-o-001"/>
                         <outlet property="genreCollectionView" destination="LST-cv-001" id="LST-o-006"/>
                         <outlet property="pageActivityIndicator" destination="LST-ai-002" id="LST-o-007"/>
+                        <outlet property="randomButton" destination="LST-bb-003" id="LST-o-008"/>
+                        <segue destination="DET-vc-001" kind="show" identifier="showRandom" id="SEG-rd-001"/>
                         <segue destination="GEN-vc-001" kind="presentation" identifier="showOnboarding" modalPresentationStyle="fullScreen" id="SEG-ob-001"/>
                         <outlet property="messageLabel" destination="LST-lb-001" id="LST-o-002"/>
                         <outlet property="messageStackView" destination="LST-sv-001" id="LST-o-003"/>
@@ -554,6 +562,7 @@
     </scenes>
     <resources>
         <image name="checkmark.circle.fill" catalog="system" width="128" height="123"/>
+        <image name="dice" catalog="system" width="128" height="125"/>
         <image name="heart.fill" catalog="system" width="128" height="109"/>
         <image name="person.crop.circle" catalog="system" width="128" height="123"/>
         <image name="person.crop.circle.fill" catalog="system" width="128" height="123"/>

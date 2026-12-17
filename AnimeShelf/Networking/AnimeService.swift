@@ -19,6 +19,15 @@ struct AnimeService {
         }.resume()
     }
 
+    func fetchRandomAnime(from genres: [Genre], skipping isSkipped: @escaping (String) -> Bool, completion: @escaping (Result<Anime?, NetworkError>) -> Void) {
+        var filter = AnimeFilter()
+        filter.genre = genres.randomElement()
+        let offset = Int.random(in: 0...2) * pageSize
+        fetchAnime(filter: filter, offset: offset) { result in
+            completion(result.map { page in page.filter { !isSkipped($0.id) }.randomElement() })
+        }
+    }
+
     private func makeURL(filter: AnimeFilter, offset: Int) -> URL? {
         var queryItems = [
             URLQueryItem(name: "page[limit]", value: String(pageSize)),

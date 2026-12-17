@@ -11,6 +11,7 @@ final class AnimeListViewController: UIViewController {
     @IBOutlet private weak var messageStackView: UIStackView!
     @IBOutlet private weak var messageLabel: UILabel!
     @IBOutlet private weak var retryButton: UIButton!
+    @IBOutlet private weak var randomButton: UIBarButtonItem!
 
     // MARK: - Properties
 
@@ -55,7 +56,7 @@ final class AnimeListViewController: UIViewController {
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         switch segue.identifier {
-        case "showDetail":
+        case "showDetail", "showRandom":
             guard
                 let detailViewController = segue.destination as? AnimeDetailViewController,
                 let anime = anime(for: sender)
@@ -81,6 +82,22 @@ final class AnimeListViewController: UIViewController {
 
     @IBAction private func retryButtonTapped(_ sender: UIButton) {
         loadAnime()
+    }
+
+    @IBAction private func randomButtonTapped(_ sender: UIBarButtonItem) {
+        randomButton.isEnabled = false
+        service.fetchRandomAnime(from: genres, skipping: watchedStorage.isWatched) { [weak self] result in
+            guard let self else { return }
+            self.randomButton.isEnabled = true
+            switch result {
+            case .success(let anime?):
+                self.performSegue(withIdentifier: "showRandom", sender: anime)
+            case .success(nil):
+                self.showAlert("Nothing to recommend right now. Try again.")
+            case .failure(let error):
+                self.showAlert(error.message)
+            }
+        }
     }
 
     // MARK: - Loading
@@ -186,6 +203,12 @@ final class AnimeListViewController: UIViewController {
         }
         guard let cell = sender as? UITableViewCell, let indexPath = tableView.indexPath(for: cell) else { return nil }
         return animeList[indexPath.row]
+    }
+
+    private func showAlert(_ message: String) {
+        let alert = UIAlertController(title: "Random anime", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
     }
 
     // MARK: - Genres
