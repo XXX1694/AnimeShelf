@@ -5,21 +5,18 @@ final class GenreChipCell: UICollectionViewCell {
     static let reuseIdentifier = "GenreChipCell"
     static let nib = UINib(nibName: "GenreChipCell", bundle: nil)
 
-    // MARK: - Outlets
-
     @IBOutlet private weak var titleLabel: UILabel!
-
-    // MARK: - Lifecycle
 
     override var isSelected: Bool {
         didSet {
-            updateAppearance()
+            updateColors()
         }
     }
 
     override func awakeFromNib() {
         super.awakeFromNib()
-        updateAppearance()
+        contentView.layer.borderWidth = ChipStyle.borderWidth
+        updateColors()
     }
 
     override func layoutSubviews() {
@@ -27,16 +24,13 @@ final class GenreChipCell: UICollectionViewCell {
         contentView.layer.cornerRadius = contentView.bounds.height / 2
     }
 
-    // MARK: - Configuration
-
     func configure(title: String) {
         titleLabel.text = title
     }
 
-    private func updateAppearance() {
-        contentView.backgroundColor = ChipStyle.backgroundColor(isSelected: isSelected, tintColor: tintColor)
-        contentView.layer.borderColor = ChipStyle.borderColor(isSelected: isSelected, tintColor: tintColor).cgColor
-        contentView.layer.borderWidth = ChipStyle.borderWidth
+    private func updateColors() {
+        contentView.backgroundColor = ChipStyle.backgroundColor(isSelected: isSelected)
+        contentView.layer.borderColor = ChipStyle.borderColor(isSelected: isSelected).cgColor
         titleLabel.textColor = ChipStyle.textColor(isSelected: isSelected)
     }
 }
