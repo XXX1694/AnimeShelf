@@ -1,6 +1,6 @@
 import Foundation
 
-final class AnimeService {
+struct AnimeService {
 
     private let baseURL = "https://kitsu.io/api/edge/anime"
     private let pageSize = 20
