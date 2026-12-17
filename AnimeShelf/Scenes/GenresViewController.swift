@@ -9,16 +9,14 @@ final class GenresViewController: UIViewController {
 
     // MARK: - Properties
 
-    var onSave: (() -> Void)?
-
     private let preferences = GenrePreferences()
 
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        sphereView.selectedGenres = Set(preferences.savedGenres ?? [])
-        sphereView.onSelectionChanged = { [weak self] _ in
+        sphereView.selectedGenres = Set(preferences.savedGenres)
+        sphereView.onSelectionChanged = { [weak self] in
             self?.updateSaveButton()
         }
         updateSaveButton()
@@ -29,7 +27,11 @@ final class GenresViewController: UIViewController {
     @IBAction private func saveButtonTapped(_ sender: UIButton) {
         let genres = Genre.allCases.filter { sphereView.selectedGenres.contains($0) }
         preferences.save(genres)
-        onSave?()
+        if let navigationController {
+            navigationController.popViewController(animated: true)
+        } else {
+            dismiss(animated: true)
+        }
     }
 
     // MARK: - Private
