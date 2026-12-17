@@ -19,7 +19,7 @@ final class AnimeListViewController: UIViewController {
     private var animeList: [Anime] = []
     private var favoriteIDs: Set<String> = []
     private var filter = AnimeFilter()
-    private var genres: [Genre]?
+    private var genres: [Genre] = []
     private var nextOffset = 0
     private var hasMorePages = false
     private var isLoadingPage = false
@@ -47,7 +47,7 @@ final class AnimeListViewController: UIViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        if preferences.savedGenres == nil {
+        if preferences.savedGenres.isEmpty {
             performSegue(withIdentifier: "showOnboarding", sender: nil)
         }
     }
@@ -75,11 +75,6 @@ final class AnimeListViewController: UIViewController {
             else { return }
             filterViewController.filter = filter
             filterViewController.delegate = self
-        case "showOnboarding":
-            guard let genresViewController = segue.destination as? GenresViewController else { return }
-            genresViewController.onSave = { [weak genresViewController] in
-                genresViewController?.dismiss(animated: true)
-            }
         default:
             break
         }
@@ -94,7 +89,8 @@ final class AnimeListViewController: UIViewController {
     // MARK: - Loading
 
     private func updateGenresIfNeeded() {
-        guard let savedGenres = preferences.savedGenres, savedGenres != genres else { return }
+        let savedGenres = preferences.savedGenres
+        guard savedGenres != genres else { return }
         genres = savedGenres
         filter.genre = nil
         genreCollectionView.reloadData()
@@ -127,11 +123,11 @@ final class AnimeListViewController: UIViewController {
             switch result {
             case .success(let page):
                 let isFirstPage = self.animeList.isEmpty
-                self.animeList += page.items
-                self.nextOffset += page.items.count
-                self.hasMorePages = page.hasMore
+                self.animeList += page
+                self.nextOffset += page.count
+                self.hasMorePages = !page.isEmpty
                 if isFirstPage {
-                    self.render(page.items.isEmpty ? .empty : .loaded)
+                    self.render(page.isEmpty ? .empty : .loaded)
                 } else {
                     self.tableView.reloadData()
                 }
@@ -188,7 +184,7 @@ final class AnimeListViewController: UIViewController {
     // MARK: - Genres
 
     private func genre(at indexPath: IndexPath) -> Genre? {
-        guard indexPath.item > 0, let genres else { return nil }
+        guard indexPath.item > 0 else { return nil }
         return genres[indexPath.item - 1]
     }
 }
@@ -223,7 +219,7 @@ extension AnimeListViewController: UITableViewDelegate {
 extension AnimeListViewController: UICollectionViewDataSource {
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        (genres?.count ?? 0) + 1
+        genres.count + 1
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
