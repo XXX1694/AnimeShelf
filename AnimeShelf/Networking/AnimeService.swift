@@ -4,31 +4,20 @@ final class AnimeService {
 
     private let baseURL = "https://kitsu.io/api/edge/anime"
     private let pageSize = 20
-    private let session: URLSession
 
-    init(session: URLSession = .shared) {
-        self.session = session
-    }
-
-    func fetchAnime(filter: AnimeFilter, offset: Int, completion: @escaping (Result<AnimePage, NetworkError>) -> Void) {
+    func fetchAnime(filter: AnimeFilter, offset: Int, completion: @escaping (Result<[Anime], NetworkError>) -> Void) {
         guard let url = makeURL(filter: filter, offset: offset) else {
             completion(.failure(.invalidURL))
             return
         }
 
-        var request = URLRequest(url: url)
-        request.setValue("application/vnd.api+json", forHTTPHeaderField: "Accept")
-
-        session.dataTask(with: request) { [weak self] data, response, error in
-            guard let self else { return }
+        URLSession.shared.dataTask(with: url) { data, response, error in
             let result = self.parse(data: data, response: response, error: error)
             DispatchQueue.main.async {
                 completion(result)
             }
         }.resume()
     }
-
-    // MARK: - Private
 
     private func makeURL(filter: AnimeFilter, offset: Int) -> URL? {
         var queryItems = [
@@ -51,7 +40,7 @@ final class AnimeService {
         return components?.url
     }
 
-    private func parse(data: Data?, response: URLResponse?, error: Error?) -> Result<AnimePage, NetworkError> {
+    private func parse(data: Data?, response: URLResponse?, error: Error?) -> Result<[Anime], NetworkError> {
         if error != nil {
             return .failure(.noConnection)
         }
@@ -66,8 +55,7 @@ final class AnimeService {
         }
         do {
             let decoded = try JSONDecoder().decode(AnimeListResponse.self, from: data)
-            let hasMore = decoded.links?.next != nil
-            return .success(AnimePage(items: decoded.data, hasMore: hasMore))
+            return .success(decoded.data)
         } catch {
             return .failure(.decoding)
         }
