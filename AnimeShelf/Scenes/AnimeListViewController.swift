@@ -16,12 +16,11 @@ final class AnimeListViewController: UIViewController {
     // MARK: - Properties
 
     private let service = AnimeService()
-    private let preferences = GenrePreferences()
     private let watchedStorage = WatchedStorage()
     private var animeList: [Anime] = []
     private var favoriteIDs: Set<String> = []
     private var filter = AnimeFilter()
-    private var genres: [Genre] = []
+    private let genres = Genre.allCases
     private var nextOffset = 0
     private var hasMorePages = false
     private var isLoadingPage = false
@@ -37,19 +36,13 @@ final class AnimeListViewController: UIViewController {
         genreCollectionView.delegate = self
         genreCollectionView.contentInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
         genreCollectionView.register(GenreChipCell.nib, forCellWithReuseIdentifier: GenreChipCell.reuseIdentifier)
+        genreCollectionView.selectItem(at: IndexPath(item: 0, section: 0), animated: false, scrollPosition: .left)
+        loadAnime()
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         tableView.reloadData()
-        updateGenresIfNeeded()
-    }
-
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        if preferences.savedGenres.isEmpty {
-            performSegue(withIdentifier: "showOnboarding", sender: nil)
-        }
     }
 
     // MARK: - Navigation
@@ -86,7 +79,8 @@ final class AnimeListViewController: UIViewController {
 
     @IBAction private func randomButtonTapped(_ sender: UIBarButtonItem) {
         randomButton.isEnabled = false
-        service.fetchRandomAnime(from: genres, skipping: watchedStorage.isWatched) { [weak self] result in
+        let randomGenres = filter.genre.map { [$0] } ?? genres
+        service.fetchRandomAnime(from: randomGenres, skipping: watchedStorage.isWatched) { [weak self] result in
             guard let self else { return }
             self.randomButton.isEnabled = true
             switch result {
@@ -101,16 +95,6 @@ final class AnimeListViewController: UIViewController {
     }
 
     // MARK: - Loading
-
-    private func updateGenresIfNeeded() {
-        let savedGenres = preferences.savedGenres
-        guard savedGenres != genres else { return }
-        genres = savedGenres
-        filter.genre = nil
-        genreCollectionView.reloadData()
-        genreCollectionView.selectItem(at: IndexPath(item: 0, section: 0), animated: false, scrollPosition: .left)
-        loadAnime()
-    }
 
     private func loadAnime() {
         requestID += 1

@@ -11,9 +11,7 @@
 		121E2A7445B4688580E1FF2C /* GenreChipCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = E00CD84F9001890EB873B52D /* GenreChipCell.xib */; };
 		1654FDD5CC20F6C98A7FBBA1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3FE2FC609CD8709D7F56642C /* Assets.xcassets */; };
 		2D5505A2F4B0579262C06283 /* WatchedStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A7CB48032C1F72BC81DB31C /* WatchedStorage.swift */; };
-		36E8015311522024993DC7B0 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE6ED298D399C89BB54C0F05 /* ProfileViewController.swift */; };
 		44C9AB74BFD0168360508399 /* AnimeFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265467CA81E83779BBC15476 /* AnimeFilter.swift */; };
-		5785D99071E87D44DF4D626E /* GenresViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADB0C408F745094676D3FD6 /* GenresViewController.swift */; };
 		711D2970E82B1016ABE3A173 /* Genre.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E4AB05D95A1CA120665563 /* Genre.swift */; };
 		7320A1A0492ABF63D995533E /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 64D35E4BDA5C29887F1764A1 /* LaunchScreen.storyboard */; };
 		80195C9BDFF4ECC4CE71B9C7 /* AnimeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 882F59EA42C4BFCC88E8E23E /* AnimeService.swift */; };
@@ -23,12 +21,10 @@
 		A3F3792A9BAE8DEFA9834E2A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCAF2498066619CB37C8B0D1 /* AppDelegate.swift */; };
 		A423781A5C2BAB807D5DEFD0 /* AnimeCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A289C9F8486186C8A3214832 /* AnimeCell.swift */; };
 		B8CBD22C72E7352E8BB04E64 /* ChipStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD761AFC3F27A0007567BA96 /* ChipStyle.swift */; };
-		B9F2925B55CFA965ED84930C /* GenrePreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4220CDD929296609866968B7 /* GenrePreferences.swift */; };
 		C7D5FC65DF5CA659EFEA72EF /* ViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A099A46D5D9388FEA0902FA /* ViewState.swift */; };
 		C8AD1C80AFB82C0B5EC13613 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4682655399C154A7A783E5A6 /* SceneDelegate.swift */; };
 		CCAC04FA152234C56D069740 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 45E711A2CC2DA19997750CA8 /* Main.storyboard */; };
 		D02C36028C74B58E574431A5 /* AnimeDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B434708D6ACC21F599C2F7 /* AnimeDetailViewController.swift */; };
-		DB3B083568B8BF68200BFAD2 /* GenreSphereView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A116A91C7CC3C39DA34B423 /* GenreSphereView.swift */; };
 		E77264E1BA9DF1B08621D9F6 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 8A8599A69A440BB37EF011FD /* Kingfisher */; };
 		F674DA926C34B9CE3AEDCA1D /* GenreChipCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = F49A46F1BD8E604012C73833 /* GenreChipCell.swift */; };
 /* End PBXBuildFile section */
@@ -40,20 +36,16 @@
 		32720A141F821474CD43D1C3 /* AnimeListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeListViewController.swift; sourceTree = "<group>"; };
 		3A099A46D5D9388FEA0902FA /* ViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewState.swift; sourceTree = "<group>"; };
 		3FE2FC609CD8709D7F56642C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		4220CDD929296609866968B7 /* GenrePreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenrePreferences.swift; sourceTree = "<group>"; };
 		45E711A2CC2DA19997750CA8 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
 		4682655399C154A7A783E5A6 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		64D35E4BDA5C29887F1764A1 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
-		6A116A91C7CC3C39DA34B423 /* GenreSphereView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenreSphereView.swift; sourceTree = "<group>"; };
 		882F59EA42C4BFCC88E8E23E /* AnimeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeService.swift; sourceTree = "<group>"; };
-		8ADB0C408F745094676D3FD6 /* GenresViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenresViewController.swift; sourceTree = "<group>"; };
 		9012672BEEA77CCEE3B28E00 /* NetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkError.swift; sourceTree = "<group>"; };
 		99E4AB05D95A1CA120665563 /* Genre.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Genre.swift; sourceTree = "<group>"; };
 		9E553B308374F7C6B53CE4F8 /* AnimeShelf.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AnimeShelf.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A222AA721370B74A125B9DF5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A289C9F8486186C8A3214832 /* AnimeCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeCell.swift; sourceTree = "<group>"; };
 		AD761AFC3F27A0007567BA96 /* ChipStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChipStyle.swift; sourceTree = "<group>"; };
-		BE6ED298D399C89BB54C0F05 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
 		E00CD84F9001890EB873B52D /* GenreChipCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GenreChipCell.xib; sourceTree = "<group>"; };
 		E1B434708D6ACC21F599C2F7 /* AnimeDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeDetailViewController.swift; sourceTree = "<group>"; };
 		F49A46F1BD8E604012C73833 /* GenreChipCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenreChipCell.swift; sourceTree = "<group>"; };
@@ -76,7 +68,6 @@
 		1FE340AD2A8623BAF9CDC314 /* Storage */ = {
 			isa = PBXGroup;
 			children = (
-				4220CDD929296609866968B7 /* GenrePreferences.swift */,
 				2A7CB48032C1F72BC81DB31C /* WatchedStorage.swift */,
 			);
 			path = Storage;
@@ -89,7 +80,6 @@
 				AD761AFC3F27A0007567BA96 /* ChipStyle.swift */,
 				F49A46F1BD8E604012C73833 /* GenreChipCell.swift */,
 				E00CD84F9001890EB873B52D /* GenreChipCell.xib */,
-				6A116A91C7CC3C39DA34B423 /* GenreSphereView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -161,8 +151,6 @@
 				E1B434708D6ACC21F599C2F7 /* AnimeDetailViewController.swift */,
 				32720A141F821474CD43D1C3 /* AnimeListViewController.swift */,
 				27355A125EF3B8DF2F559ADE /* FilterViewController.swift */,
-				8ADB0C408F745094676D3FD6 /* GenresViewController.swift */,
-				BE6ED298D399C89BB54C0F05 /* ProfileViewController.swift */,
 			);
 			path = Scenes;
 			sourceTree = "<group>";
@@ -265,11 +253,7 @@
 				9E8C8F8AD0FDD250AEC32028 /* FilterViewController.swift in Sources */,
 				711D2970E82B1016ABE3A173 /* Genre.swift in Sources */,
 				F674DA926C34B9CE3AEDCA1D /* GenreChipCell.swift in Sources */,
-				B9F2925B55CFA965ED84930C /* GenrePreferences.swift in Sources */,
-				DB3B083568B8BF68200BFAD2 /* GenreSphereView.swift in Sources */,
-				5785D99071E87D44DF4D626E /* GenresViewController.swift in Sources */,
 				0DD1822FE237D7C2542E147D /* NetworkError.swift in Sources */,
-				36E8015311522024993DC7B0 /* ProfileViewController.swift in Sources */,
 				C8AD1C80AFB82C0B5EC13613 /* SceneDelegate.swift in Sources */,
 				C7D5FC65DF5CA659EFEA72EF /* ViewState.swift in Sources */,
 				2D5505A2F4B0579262C06283 /* WatchedStorage.swift in Sources */,
