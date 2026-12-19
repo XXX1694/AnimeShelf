@@ -27,6 +27,7 @@ final class GenresViewController: UIViewController {
     @IBAction private func saveButtonTapped(_ sender: UIButton) {
         let genres = Genre.allCases.filter { sphereView.selectedGenres.contains($0) }
         preferences.save(genres)
+        Haptics.success()
         if let navigationController {
             navigationController.popViewController(animated: true)
         } else {

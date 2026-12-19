@@ -29,9 +29,10 @@ final class GenreSphereView: UIView, UIScrollViewDelegate {
 
     private let scrollView = ChipScrollView()
     private let fadeMask = CAGradientLayer()
-    private let feedback = UISelectionFeedbackGenerator()
     private var chips: [Chip] = []
     private var tileHeight: CGFloat = 0
+    private let tickWidth: CGFloat = 90
+    private var lastTick = CGPoint.zero
 
     // MARK: - Lifecycle
 
@@ -64,6 +65,7 @@ final class GenreSphereView: UIView, UIScrollViewDelegate {
 
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         placeChips()
+        tickIfNeeded()
     }
 
     // MARK: - Chips
@@ -131,7 +133,7 @@ final class GenreSphereView: UIView, UIScrollViewDelegate {
         } else {
             selectedGenres.insert(genre)
         }
-        feedback.selectionChanged()
+        Haptics.selection()
         bounce(tappedButton)
         onSelectionChanged?()
     }
@@ -144,6 +146,18 @@ final class GenreSphereView: UIView, UIScrollViewDelegate {
             chip.button.configuration?.background.strokeColor = ChipStyle.borderColor(isSelected: isSelected)
             chip.button.accessibilityTraits = isSelected ? [.button, .selected] : .button
             chip.container.layer.shadowOpacity = isSelected ? 0.35 : 0
+        }
+    }
+
+    // MARK: - Haptics
+
+    private func tickIfNeeded() {
+        let offset = scrollView.contentOffset
+        let tick = CGPoint(x: (offset.x / tickWidth).rounded(.down), y: (offset.y / rowHeight).rounded(.down))
+        guard tick != lastTick else { return }
+        lastTick = tick
+        if scrollView.isTracking || scrollView.isDecelerating {
+            Haptics.selection()
         }
     }
 

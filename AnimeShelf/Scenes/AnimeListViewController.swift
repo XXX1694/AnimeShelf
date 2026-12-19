@@ -81,10 +81,12 @@ final class AnimeListViewController: UIViewController {
     // MARK: - Actions
 
     @IBAction private func retryButtonTapped(_ sender: UIButton) {
+        Haptics.tap()
         loadAnime()
     }
 
     @IBAction private func randomButtonTapped(_ sender: UIBarButtonItem) {
+        Haptics.tap()
         randomButton.isEnabled = false
         let randomGenres = filter.genre.map { [$0] } ?? genres
         service.fetchRandomAnime(from: randomGenres, skipping: watchedStorage.isWatched) { [weak self] result in
@@ -92,10 +94,13 @@ final class AnimeListViewController: UIViewController {
             self.randomButton.isEnabled = true
             switch result {
             case .success(let anime?):
+                Haptics.success()
                 self.performSegue(withIdentifier: "showRandom", sender: anime)
             case .success(nil):
+                Haptics.error()
                 self.showAlert("Nothing to recommend right now. Try again.")
             case .failure(let error):
+                Haptics.error()
                 self.showAlert(error.message)
             }
         }
@@ -171,6 +176,7 @@ final class AnimeListViewController: UIViewController {
         case .empty:
             showMessage("Nothing found. Try another filter.", canRetry: false)
         case .error(let message):
+            Haptics.error()
             showMessage(message, canRetry: true)
         }
     }
@@ -240,6 +246,10 @@ extension AnimeListViewController: UITableViewDataSource {
 
 extension AnimeListViewController: UITableViewDelegate {
 
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        Haptics.tap()
+    }
+
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         loadNextPageIfNeeded(for: indexPath)
     }
@@ -265,6 +275,7 @@ extension AnimeListViewController: UICollectionViewDataSource {
 extension AnimeListViewController: UICollectionViewDelegate {
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        Haptics.selection()
         filter.genre = genre(at: indexPath)
         loadAnime()
     }

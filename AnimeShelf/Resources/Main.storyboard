@@ -439,6 +439,9 @@
                                             <segment title="Popular"/>
                                             <segment title="Top rated"/>
                                         </segments>
+                                        <connections>
+                                            <action selector="controlChanged:" destination="FLT-vc-001" eventType="valueChanged" id="FLT-a-003"/>
+                                        </connections>
                                     </segmentedControl>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Type" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FLT-lb-002">
                                         <rect key="frame" x="0.0" y="84" width="353" height="21"/>
@@ -453,6 +456,9 @@
                                             <segment title="TV"/>
                                             <segment title="Movie"/>
                                         </segments>
+                                        <connections>
+                                            <action selector="controlChanged:" destination="FLT-vc-001" eventType="valueChanged" id="FLT-a-004"/>
+                                        </connections>
                                     </segmentedControl>
                                     <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="FLT-sv-002">
                                         <rect key="frame" x="0.0" y="168" width="353" height="31"/>
@@ -465,6 +471,9 @@
                                             </label>
                                             <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="FLT-sw-001">
                                                 <rect key="frame" x="304" y="0.0" width="51" height="31"/>
+                                                <connections>
+                                                    <action selector="controlChanged:" destination="FLT-vc-001" eventType="valueChanged" id="FLT-a-005"/>
+                                                </connections>
                                             </switch>
                                         </subviews>
                                     </stackView>

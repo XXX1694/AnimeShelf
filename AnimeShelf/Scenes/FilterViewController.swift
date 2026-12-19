@@ -28,6 +28,10 @@ final class FilterViewController: UIViewController {
 
     // MARK: - Actions
 
+    @IBAction private func controlChanged(_ sender: UIControl) {
+        Haptics.selection()
+    }
+
     @IBAction private func cancelTapped(_ sender: UIBarButtonItem) {
         dismiss(animated: true)
     }
@@ -37,6 +41,7 @@ final class FilterViewController: UIViewController {
         newFilter.sortOrder = SortOrder(rawValue: sortControl.selectedSegmentIndex) ?? .popularity
         newFilter.type = AnimeType(rawValue: typeControl.selectedSegmentIndex) ?? .all
         newFilter.onlyFinished = finishedSwitch.isOn
+        Haptics.success()
         delegate?.filterViewController(self, didApply: newFilter)
         dismiss(animated: true)
     }

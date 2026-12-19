@@ -34,6 +34,7 @@ final class AnimeDetailViewController: UIViewController {
 
     @IBAction private func favoriteButtonTapped(_ sender: UIButton) {
         isFavorite.toggle()
+        isFavorite ? Haptics.success() : Haptics.tap()
         updateFavoriteButton()
         onFavoriteChanged?(isFavorite)
     }
@@ -41,6 +42,7 @@ final class AnimeDetailViewController: UIViewController {
     @IBAction private func watchedButtonTapped(_ sender: UIButton) {
         guard let anime else { return }
         watchedStorage.toggle(anime.id)
+        watchedStorage.isWatched(anime.id) ? Haptics.success() : Haptics.tap()
         updateWatchedButton()
     }
 

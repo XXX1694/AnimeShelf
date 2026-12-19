@@ -15,6 +15,7 @@
 		5785D99071E87D44DF4D626E /* GenresViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADB0C408F745094676D3FD6 /* GenresViewController.swift */; };
 		711D2970E82B1016ABE3A173 /* Genre.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E4AB05D95A1CA120665563 /* Genre.swift */; };
 		7320A1A0492ABF63D995533E /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 64D35E4BDA5C29887F1764A1 /* LaunchScreen.storyboard */; };
+		79677BE1708431BEACAD26E6 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06B4BE0269F1AF031650CAA7 /* Haptics.swift */; };
 		80195C9BDFF4ECC4CE71B9C7 /* AnimeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 882F59EA42C4BFCC88E8E23E /* AnimeService.swift */; };
 		82AFA3D07581193B8BA5B4C3 /* Anime.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B0FD063312EDABA92D7DB2 /* Anime.swift */; };
 		95B52F7B713670D2E54BCA43 /* AnimeListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32720A141F821474CD43D1C3 /* AnimeListViewController.swift */; };
@@ -33,6 +34,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		06B4BE0269F1AF031650CAA7 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		265467CA81E83779BBC15476 /* AnimeFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimeFilter.swift; sourceTree = "<group>"; };
 		27355A125EF3B8DF2F559ADE /* FilterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterViewController.swift; sourceTree = "<group>"; };
 		2A7CB48032C1F72BC81DB31C /* WatchedStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchedStorage.swift; sourceTree = "<group>"; };
@@ -88,6 +90,7 @@
 				F49A46F1BD8E604012C73833 /* GenreChipCell.swift */,
 				E00CD84F9001890EB873B52D /* GenreChipCell.xib */,
 				6A116A91C7CC3C39DA34B423 /* GenreSphereView.swift */,
+				06B4BE0269F1AF031650CAA7 /* Haptics.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -265,6 +268,7 @@
 				B9F2925B55CFA965ED84930C /* GenrePreferences.swift in Sources */,
 				DB3B083568B8BF68200BFAD2 /* GenreSphereView.swift in Sources */,
 				5785D99071E87D44DF4D626E /* GenresViewController.swift in Sources */,
+				79677BE1708431BEACAD26E6 /* Haptics.swift in Sources */,
 				0DD1822FE237D7C2542E147D /* NetworkError.swift in Sources */,
 				C8AD1C80AFB82C0B5EC13613 /* SceneDelegate.swift in Sources */,
 				C7D5FC65DF5CA659EFEA72EF /* ViewState.swift in Sources */,
