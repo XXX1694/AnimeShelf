@@ -62,4 +62,67 @@ enum Genre: String, CaseIterable {
             .map { $0 == "of" ? "of" : $0.capitalized }
             .joined(separator: " ")
     }
+
+    var emoji: String {
+        switch self {
+        case .romance: return "💕"
+        case .fantasy: return "🧚"
+        case .comedy: return "😂"
+        case .action: return "💥"
+        case .drama: return "🎭"
+        case .schoolLife: return "🏫"
+        case .adventure: return "🗺️"
+        case .sliceOfLife: return "☕️"
+        case .scienceFiction: return "🚀"
+        case .supernatural: return "🔮"
+        case .music: return "🎵"
+        case .historical: return "🏯"
+        case .sports: return "⚽️"
+        case .magic: return "🪄"
+        case .mystery: return "🔍"
+        case .shounen: return "🔥"
+        case .psychological: return "🧠"
+        case .seinen: return "🌃"
+        case .horror: return "😱"
+        case .isekai: return "🌀"
+        case .thriller: return "🔪"
+        case .kids: return "🧸"
+        case .shoujo: return "🌸"
+        case .martialArts: return "🥋"
+        case .mecha: return "🤖"
+        case .demon: return "😈"
+        case .superPower: return "⚡️"
+        case .josei: return "💄"
+        case .military: return "🎖️"
+        case .idol: return "🎤"
+        case .parody: return "🤪"
+        case .space: return "🪐"
+        case .friendship: return "🤝"
+        case .vampire: return "🧛"
+        case .motorsport: return "🏎️"
+        case .swordplay: return "⚔️"
+        case .magicalGirl: return "💫"
+        case .timeTravel: return "⏳"
+        case .virtualReality: return "🥽"
+        case .crime: return "🚨"
+        case .alien: return "👽"
+        case .postApocalypse: return "☢️"
+        case .samurai: return "🗡️"
+        case .comingOfAge: return "🌱"
+        case .cooking: return "🍳"
+        case .war: return "💣"
+        case .ghost: return "👻"
+        case .detective: return "🕵️"
+        case .zombie: return "🧟"
+        case .superhero: return "🦸"
+        case .dragon: return "🐉"
+        case .parallelUniverse: return "🌌"
+        case .mafia: return "🎩"
+        case .revenge: return "🩸"
+        }
+    }
+
+    var chipTitle: String {
+        "\(emoji) \(title)"
+    }
 }
