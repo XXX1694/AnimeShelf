@@ -184,6 +184,12 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Anime" id="LST-ni-001">
+                        <barButtonItem key="leftBarButtonItem" image="sparkles" catalog="system" id="LST-bb-002">
+                            <accessibility key="accessibilityConfiguration" label="Favorite genres"/>
+                            <connections>
+                                <segue destination="GEN-vc-001" kind="show" identifier="editGenres" id="SEG-eg-001"/>
+                            </connections>
+                        </barButtonItem>
                         <rightBarButtonItems>
                             <barButtonItem title="Filter" id="LST-bb-001">
                                 <connections>
@@ -204,6 +210,7 @@
                         <outlet property="pageActivityIndicator" destination="LST-ai-002" id="LST-o-007"/>
                         <outlet property="randomButton" destination="LST-bb-003" id="LST-o-008"/>
                         <segue destination="DET-vc-001" kind="show" identifier="showRandom" id="SEG-rd-001"/>
+                        <segue destination="GEN-vc-001" kind="presentation" identifier="showOnboarding" modalPresentationStyle="fullScreen" id="SEG-ob-001"/>
                         <outlet property="messageLabel" destination="LST-lb-001" id="LST-o-002"/>
                         <outlet property="messageStackView" destination="LST-sv-001" id="LST-o-003"/>
                         <outlet property="retryButton" destination="LST-bt-001" id="LST-o-004"/>
@@ -213,6 +220,89 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="LST-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="800" y="0.0"/>
+        </scene>
+        <scene sceneID="GEN-sc-001">
+            <objects>
+                <viewController id="GEN-vc-001" customClass="GenresViewController" customModule="AnimeShelf" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="GEN-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-sp-001" customClass="GenreSphereView" customModule="AnimeShelf" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="174" width="393" height="578"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-bl-001">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="174"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-sv-001">
+                                    <rect key="frame" x="20" y="71" width="353" height="87"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pick your favorite genres" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-lb-001">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="34"/>
+                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Spin the globe and tap what you like. You can change it later with the ✨ button." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-lb-002">
+                                            <rect key="frame" x="0.0" y="40" width="353" height="47"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </stackView>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-bb-001">
+                                <rect key="frame" x="0.0" y="752" width="393" height="100"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GEN-bt-001">
+                                <rect key="frame" x="20" y="764" width="353" height="54"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="54" id="GEN-c-001"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Save" cornerStyle="capsule"/>
+                                <connections>
+                                    <action selector="saveButtonTapped:" destination="GEN-vc-001" eventType="touchUpInside" id="GEN-a-001"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="GEN-sa-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="GEN-sp-001" firstAttribute="top" secondItem="GEN-bl-001" secondAttribute="bottom" id="GEN-c-012"/>
+                            <constraint firstItem="GEN-sp-001" firstAttribute="leading" secondItem="GEN-vw-001" secondAttribute="leading" id="GEN-c-013"/>
+                            <constraint firstAttribute="trailing" secondItem="GEN-sp-001" secondAttribute="trailing" id="GEN-c-014"/>
+                            <constraint firstItem="GEN-bb-001" firstAttribute="top" secondItem="GEN-sp-001" secondAttribute="bottom" id="GEN-c-015"/>
+                            <constraint firstItem="GEN-bl-001" firstAttribute="top" secondItem="GEN-vw-001" secondAttribute="top" id="GEN-c-016"/>
+                            <constraint firstItem="GEN-bl-001" firstAttribute="leading" secondItem="GEN-vw-001" secondAttribute="leading" id="GEN-c-017"/>
+                            <constraint firstAttribute="trailing" secondItem="GEN-bl-001" secondAttribute="trailing" id="GEN-c-018"/>
+                            <constraint firstItem="GEN-sv-001" firstAttribute="top" secondItem="GEN-sa-001" secondAttribute="top" constant="12" id="GEN-c-002"/>
+                            <constraint firstItem="GEN-sv-001" firstAttribute="leading" secondItem="GEN-sa-001" secondAttribute="leading" constant="20" id="GEN-c-003"/>
+                            <constraint firstItem="GEN-sa-001" firstAttribute="trailing" secondItem="GEN-sv-001" secondAttribute="trailing" constant="20" id="GEN-c-004"/>
+                            <constraint firstItem="GEN-bl-001" firstAttribute="bottom" secondItem="GEN-sv-001" secondAttribute="bottom" constant="16" id="GEN-c-005"/>
+                            <constraint firstItem="GEN-bt-001" firstAttribute="leading" secondItem="GEN-sa-001" secondAttribute="leading" constant="20" id="GEN-c-009"/>
+                            <constraint firstItem="GEN-sa-001" firstAttribute="trailing" secondItem="GEN-bt-001" secondAttribute="trailing" constant="20" id="GEN-c-010"/>
+                            <constraint firstItem="GEN-sa-001" firstAttribute="bottom" secondItem="GEN-bt-001" secondAttribute="bottom" constant="16" id="GEN-c-011"/>
+                            <constraint firstItem="GEN-bb-001" firstAttribute="top" secondItem="GEN-bt-001" secondAttribute="top" constant="-16" id="GEN-c-019"/>
+                            <constraint firstItem="GEN-bb-001" firstAttribute="leading" secondItem="GEN-vw-001" secondAttribute="leading" id="GEN-c-020"/>
+                            <constraint firstAttribute="trailing" secondItem="GEN-bb-001" secondAttribute="trailing" id="GEN-c-021"/>
+                            <constraint firstAttribute="bottom" secondItem="GEN-bb-001" secondAttribute="bottom" id="GEN-c-022"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="GEN-ni-001"/>
+                    <connections>
+                        <outlet property="sphereView" destination="GEN-sp-001" id="GEN-o-001"/>
+                        <outlet property="saveButton" destination="GEN-bt-001" id="GEN-o-002"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="GEN-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="800" y="1800"/>
         </scene>
         <scene sceneID="DET-sc-001">
             <objects>
@@ -416,6 +506,7 @@
         <image name="checkmark.circle.fill" catalog="system" width="128" height="123"/>
         <image name="dice" catalog="system" width="128" height="125"/>
         <image name="heart.fill" catalog="system" width="128" height="109"/>
+        <image name="sparkles" catalog="system" width="128" height="128"/>
         <systemColor name="secondaryLabelColor">
             <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
