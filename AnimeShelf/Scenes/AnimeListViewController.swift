@@ -121,6 +121,7 @@ final class AnimeListViewController: UIViewController {
     private func loadAnime() {
         requestID += 1
         animeList = []
+        tableView.reloadData()
         nextOffset = 0
         hasMorePages = false
         render(.loading)
